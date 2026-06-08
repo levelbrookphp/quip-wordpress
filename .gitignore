@@ -1,0 +1,23 @@
+# WordPress uploads (user content — not committed)
+webroot/wp-content/uploads/
+
+# WordPress default debug log
+webroot/wp-content/debug.log
+
+# Unwanted default plugins (not part of the demo)
+webroot/wp-content/plugins/akismet/
+
+# Default themes we don't use
+webroot/wp-content/themes/twentytwentythree/
+webroot/wp-content/themes/twentytwentyfour/
+webroot/wp-content/themes/twentytwentyfive/
+
+# Local environment overrides
+.env
+.env.*
+
+# Editor / OS artifacts
+.DS_Store
+*.swp
+*.swo
+Thumbs.db

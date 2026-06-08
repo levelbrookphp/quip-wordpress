@@ -1,0 +1,46 @@
+# Kamal deploy — Quip (WordPress) → wordpress.levelbrook.com
+# Shares the Hetzner box + kamal-proxy with the other Levelbrook PHP demos.
+service: quip_wordpress
+image: quip_wordpress
+
+servers:
+  web:
+    - 5.78.108.109
+
+# kamal-proxy terminates TLS (auto Let's Encrypt once DNS resolves) and forwards
+# plain HTTP to the container's :80.
+proxy:
+  ssl: true
+  host: wordpress.levelbrook.com
+  app_port: 80
+  healthcheck:
+    path: /up
+    interval: 3
+
+# Box-local registry (registry:2 @ 127.0.0.1:5000, unauthenticated — any pw works).
+registry:
+  server: registry.local:5000
+  username: kamal
+  password:
+    - KAMAL_REGISTRY_PASSWORD
+
+# Build amd64 on the box itself via an SSH buildx context (no local Docker daemon).
+builder:
+  arch: amd64
+  remote: ssh://root@5.78.108.109
+  local: false
+
+env:
+  clear:
+    WP_HOME: https://wordpress.levelbrook.com
+    SERVER_NAME: ":80"
+
+# Persist the SQLite file across deploys (mounted over the database/ dir).
+# The baked-in database in the image is the seed; the volume takes precedence.
+volumes:
+  - "quip_wordpress_data:/app/database"
+
+aliases:
+  shell: app exec --interactive --reuse "sh"
+  logs: app logs -f
+  wp: app exec "wp --path=/app/webroot --allow-root"

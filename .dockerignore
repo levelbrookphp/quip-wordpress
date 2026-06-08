@@ -1,0 +1,10 @@
+/.git
+/.github
+webroot/wp-config-sample.php
+webroot/readme.html
+webroot/license.txt
+webroot/wp-content/plugins/akismet
+webroot/wp-content/plugins/hello.php
+webroot/wp-content/themes/twentytwentythree
+webroot/wp-content/themes/twentytwentyfour
+webroot/wp-content/themes/twentytwentyfive

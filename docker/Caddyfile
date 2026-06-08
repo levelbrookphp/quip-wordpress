@@ -1,0 +1,24 @@
+{
+	frankenphp
+	order php_server before file_server
+	auto_https off
+}
+
+:80 {
+	# WordPress webroot — the WP index.php in the root of webroot/.
+	root * /app/webroot
+
+	encode zstd br gzip
+
+	# Rewrite everything to index.php (WordPress front controller).
+	# Static assets (css, js, png, etc.) are served directly.
+	@static {
+		file
+		path *.css *.js *.png *.jpg *.jpeg *.gif *.ico *.svg *.woff *.woff2 *.ttf
+	}
+	handle @static {
+		file_server
+	}
+
+	php_server
+}
