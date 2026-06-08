@@ -34,6 +34,13 @@ define( 'WP_DEBUG_LOG',      false );
 define( 'WP_DEBUG_DISPLAY',  false );
 define( 'SCRIPT_DEBUG',      false );
 
+// Behind kamal-proxy: TLS is terminated upstream and plain HTTP is forwarded to
+// :80. Honor X-Forwarded-Proto so WordPress knows the request is HTTPS —
+// otherwise its canonical redirect bounces http->https forever (redirect loop).
+if ( isset( $_SERVER['HTTP_X_FORWARDED_PROTO'] ) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https' ) {
+    $_SERVER['HTTPS'] = 'on';
+}
+
 // Site URL — runtime override via environment (set in entrypoint).
 if ( getenv( 'WP_HOME' ) ) {
     define( 'WP_HOME',    getenv( 'WP_HOME' ) );
